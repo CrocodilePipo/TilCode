@@ -1,0 +1,14 @@
+# Permission settings example.
+# Priority order is local > project > user.
+# Local settings live at .tilcode/settings.local.yaml and are git-ignored.
+
+defaultMode: default
+
+permissions:
+  allow:
+    - Bash(git *)
+    - Bash(go test ./...)
+  deny:
+    - Bash(rm *)
+    - Read(.env)
+    - Write(.env)

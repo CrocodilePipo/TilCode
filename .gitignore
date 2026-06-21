@@ -1,0 +1,9 @@
+.tilcode/config.yaml
+.tilcode/settings.local.yaml
+.tilcode/sessions/
+.tilcode/worktrees/
+.tilcode/worktree_session.json
+.gocache/
+.gocache-build/
+.gotmp/
+tilcode.exe

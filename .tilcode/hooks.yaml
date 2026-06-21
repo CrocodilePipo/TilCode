@@ -1,0 +1,58 @@
+hooks:
+  - name: zh-cn-default
+    event: SessionStart
+    action:
+      type: prompt
+      text: "Reply in zh-CN by default."
+
+  - name: first-turn-log
+    event: PreUserMessage
+    only_once: true
+    action:
+      type: shell
+      command: 'echo first-turn hook fired 1>&2'
+
+  - name: warn-delete-prompt
+    event: UserPromptSubmit
+    if:
+      all_of:
+        - field: prompt
+          match: { type: regex, value: "(?i)delete|rm -rf" }
+    action:
+      type: shell
+      command: 'echo prompt contains a destructive keyword 1>&2 & exit /B 2'
+    timeout: 5s
+
+  - name: block-rm-bash
+    event: PreToolUse
+    if:
+      all_of:
+        - field: tool_name
+          match: { type: exact, value: bash }
+        - field: tool_input.command
+          match: { type: regex, value: "(?i)^rm\\s|Remove-Item\\s+-Recurse" }
+    action:
+      type: shell
+      command: 'echo blocked dangerous shell command 1>&2 & exit /B 2'
+    timeout: 5s
+
+  - name: post-write-log
+    event: PostToolUse
+    if:
+      all_of:
+        - field: tool_name
+          match: { type: exact, value: write_file }
+        - field: is_error
+          match: { type: exact, value: "false" }
+    action:
+      type: shell
+      command: 'echo write_file completed 1>&2'
+    async: true
+    timeout: 5s
+
+  - name: session-end-log
+    event: SessionEnd
+    action:
+      type: shell
+      command: 'echo session ended 1>&2'
+    timeout: 5s

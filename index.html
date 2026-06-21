@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SanMu · 手冲咖啡器具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Token System ── */
+:root {
+  --color-tare:        #FFFFFF;
+  --color-espresso:    #1A1A1A;
+  --color-cup-score:   #006B5E;
+  --color-lcd:         #F4F4F4;
+  --color-grid:        #E2E2E2;
+  --color-tare-weight: #6B6B6B;
+
+  --font-display:  'DM Serif Display', Georgia, serif;
+  --font-body:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-utility:  'JetBrains Mono', 'Courier New', monospace;
+
+  --space-unit: 8px;
+  --nav-height: 48px;
+  --card-radius: 2px;
+  --transition-speed: 200ms;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-espresso);
+  background: var(--color-tare);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--color-cup-score);
+  outline-offset: 2px;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ════════════════════════ NAV ════════════════════════ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--space-unit) * 4);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-grid);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--color-espresso);
+}
+
+.nav-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-utility);
+  font-size: 0.8125rem;
+  color: var(--color-tare-weight);
+  transition: color var(--transition-speed) ease;
+}
+
+.nav-cart:hover { color: var(--color-espresso); }
+
+.nav-cart svg { width: 18px; height: 18px; stroke: currentColor; }
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  font-family: var(--font-utility);
+  font-size: 0.6875rem;
+  color: var(--color-tare);
+  background: var(--color-cup-score);
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cart-count.bump { transform: scale(1.35); }
+
+/* ════════════════════════ HERO ════════════════════════ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(70vh - var(--nav-height));
+  overflow: hidden;
+}
+
+.hero-image {
+  position: relative;
+  background: var(--color-lcd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+/* Placeholder product visual — a simplified kettle illustration */
+.hero-image-inner {
+  width: 280px;
+  height: 340px;
+  position: relative;
+}
+
+.hero-kettle-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 180px;
+  border-radius: 50% 50% 8px 8px;
+  background: linear-gradient(135deg, #D4784C 0%, #B8603A 40%, #8B3A1A 100%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.hero-kettle-neck {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-15deg);
+  width: 6px;
+  height: 120px;
+  background: linear-gradient(to bottom, #C0C0C0, #D4784C);
+  border-radius: 3px;
+}
+
+.hero-kettle-spout {
+  position: absolute;
+  bottom: 268px;
+  left: 50%;
+  transform: translateX(calc(-50% + 24px)) rotate(-15deg);
+  width: 4px;
+  height: 30px;
+  background: #C0C0C0;
+  border-radius: 0 0 2px 2px;
+}
+
+.hero-kettle-handle {
+  position: absolute;
+  top: 120px;
+  right: calc(50% - 100px);
+  width: 90px;
+  height: 90px;
+  border: 5px solid #3D3226;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  transform: rotate(-45deg);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--space-unit) * 8);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-utility);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cup-score);
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-espresso);
+  margin-bottom: calc(var(--space-unit) * 2);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--color-tare-weight);
+  max-width: 36ch;
+  margin-bottom: calc(var(--space-unit) * 4);
+  line-height: 1.7;
+}
+
+.hero-price {
+  font-family: var(--font-utility);
+  font-size: 1.5rem;
+  color: var(--color-espresso);
+  margin-bottom: calc(var(--space-unit) * 3);
+}
+
+.hero-price-unit {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-tare-weight);
+  margin-left: 2px;
+}
+
+/* ════════════════════════ BUTTONS ════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--color-espresso);
+  color: var(--color-tare);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--color-espresso);
+  transition: background var(--transition-speed) ease,
+              transform var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+  background: var(--color-cup-score);
+  border-color: var(--color-cup-score);
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-grid);
+  border-radius: var(--card-radius);
+  color: var(--color-tare-weight);
+  background: var(--color-tare);
+  transition: all var(--transition-speed) ease;
+  flex-shrink: 0;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-espresso);
+  color: var(--color-espresso);
+}
+
+.btn-secondary svg { width: 16px; height: 16px; }
+
+/* ════════════════════════ PRODUCT GRID ════════════════════════ */
+.products-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 12) calc(var(--space-unit) * 4);
+}
+
+.section-header {
+  margin-bottom: calc(var(--space-unit) * 8);
+}
+
+.section-eyebrow {
+  font-family: var(--font-utility);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-tare-weight);
+  margin-bottom: calc(var(--space-unit) * 1);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-espresso);
+  letter-spacing: -0.01em;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(var(--space-unit) * 3);
+}
+
+/* ── Product Card ── */
+.product-card {
+  position: relative;
+  padding: calc(var(--space-unit) * 3);
+  background: var(--color-lcd);
+  border-radius: var(--card-radius);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 250ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+/* Cupping Strip */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+.product-card.card-copper::before  { background: #D4784C; }
+.product-card.card-steel::before   { background: #6B8299; }
+.product-card.card-teal::before    { background: #006B5E; }
+.product-card.card-celadon::before { background: #8B9D8B; }
+.product-card.card-amber::before   { background: #C49A6C; }
+.product-card.card-cream::before   { background: #E8DDD3; }
+
+.product-card-inner {
+  display: flex;
+  gap: calc(var(--space-unit) * 3);
+  align-items: flex-start;
+}
+
+.product-visual {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--card-radius);
+  background: var(--color-tare);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.product-visual svg {
+  width: 64px;
+  height: 64px;
+  color: var(--color-tare-weight);
+  opacity: 0.35;
+}
+
+.product-info { flex: 1; min-width: 0; }
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+}
+
+.product-desc {
+  font-size: 0.8125rem;
+  color: var(--color-tare-weight);
+  line-height: 1.6;
+  margin-bottom: calc(var(--space-unit) * 1.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space-unit) * 1);
+}
+
+.product-price {
+  font-family: var(--font-utility);
+  font-size: 1.0625rem;
+  color: var(--color-espresso);
+}
+
+.product-price-unit {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-tare-weight);
+  margin-left: 1px;
+}
+
+/* ── Grid offset — every other row starts with an offset card ── */
+.product-grid .product-card:nth-child(4n+3),
+.product-grid .product-card:nth-child(4n+4) {
+  /* No offset needed with 2-column layout for all items — but we offset card pairs */
+}
+
+/* Actually let's not do offset grid — it complicates the DOM structure and isn't needed.
+   Instead, vary card heights slightly via content for organic rhythm. */
+
+/* ════════════════════════ FOOTER ════════════════════════ */
+footer {
+  border-top: 1px solid var(--color-grid);
+  padding: calc(var(--space-unit) * 6) calc(var(--space-unit) * 4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.8125rem;
+  color: var(--color-tare-weight);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  color: var(--color-espresso);
+}
+
+/* ════════════════════════ TOAST ════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--color-espresso);
+  color: var(--color-tare);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  z-index: 200;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ════════════════════════ RESPONSIVE ════════════════════════ */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-image { min-height: 340px; }
+
+  .hero-content {
+    padding: calc(var(--space-unit) * 4);
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .product-visual {
+    width: 100%;
+    height: 160px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    padding: 0 calc(var(--space-unit) * 2);
+  }
+
+  .hero-content {
+    padding: calc(var(--space-unit) * 3);
+  }
+
+  .products-section {
+    padding: calc(var(--space-unit) * 6) calc(var(--space-unit) * 2);
+  }
+
+  .product-card {
+    padding: calc(var(--space-unit) * 2);
+  }
+}
+
+/* ── Print ── */
+@media print {
+  nav, .btn-primary, .btn-secondary, .toast { display: none; }
+  .hero { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <a href="/" class="nav-logo">SanMu</a>
+  <button class="nav-cart" aria-label="购物车" id="cartBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-image" aria-hidden="true">
+    <div class="hero-image-inner">
+      <div class="hero-kettle-body"></div>
+      <div class="hero-kettle-neck"></div>
+      <div class="hero-kettle-spout"></div>
+      <div class="hero-kettle-handle"></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">New Arrival</p>
+    <h1 class="hero-title">Gooseneck Kettle · 铜</h1>
+    <p class="hero-desc">
+      红铜一体成型壶身，4mm 细嘴精准控流。每一次注水，都是对手腕的致敬。
+    </p>
+    <p class="hero-price">
+      &yen;680<span class="hero-price-unit"> CNY</span>
+    </p>
+    <button class="btn-primary" onclick="addToCart('Gooseneck Kettle · 铜', 680)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      加入购物车
+    </button>
+  </div>
+</section>
+
+<!-- ════════════ PRODUCTS ════════════ -->
+<section class="products-section">
+  <header class="section-header">
+    <p class="section-eyebrow">All Equipment</p>
+    <h2 class="section-title">全部器具</h2>
+  </header>
+
+  <div class="product-grid" id="productGrid">
+    <!-- Card 1 -->
+    <article class="product-card card-copper">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="5" y="4" width="14" height="16" rx="2"/>
+            <line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Burr Grinder · 钢</h3>
+          <p class="product-desc">38mm 不锈钢锥刀，60 档微调。粒径分布均匀，手冲意式通用。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;1,280<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Burr Grinder · 钢', 1280)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="product-card card-teal">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="8" width="18" height="12" rx="1"/>
+            <rect x="6" y="5" width="12" height="3" rx="0.5"/>
+            <line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Precision Scale</h3>
+          <p class="product-desc">0.1g 精度，内置计时器。LED 点阵屏，USB-C 充电。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;420<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Precision Scale', 420)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="product-card card-celadon">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 3L4 8v4c0 5.5 3.4 10.4 8 12 4.6-1.6 8-6.5 8-12V8L12 3z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Ceramic Dripper 02</h3>
+          <p class="product-desc">手工拉坯青瓷滤杯，V60 锥形肋槽。1–4 杯份。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;320<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Ceramic Dripper 02', 320)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="product-card card-amber">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M8 3h8l2 5H6l2-5z"/>
+            <rect x="5" y="8" width="14" height="12" rx="1"/>
+            <line x1="12" y1="10" x2="12" y2="18"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Glass Server 600ml</h3>
+          <p class="product-desc">高硼硅玻璃，耐热 150°C。激光刻度标记，可微波加热。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;260<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Glass Server 600ml', 260)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="product-card card-steel">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="8"/>
+            <line x1="12" y1="16" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="8" y2="12"/>
+            <line x1="16" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Tamper · 不锈钢</h3>
+          <p class="product-desc">58.35mm 精密车削底座，配重 450g。胡桃木手柄。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;380<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Tamper · 不锈钢', 380)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="product-card card-cream">
+      <div class="product-card-inner">
+        <div class="product-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 2L3 7v5c0 6 4 11 9 12 5-1 9-6 9-12V7l-9-5z"/>
+            <path d="M12 7v5l4 2" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Brew Timer</h3>
+          <p class="product-desc">磁吸式计时器，单键操作。记录每一段注水时间。</p>
+          <div class="product-meta">
+            <span class="product-price">&yen;180<span class="product-price-unit"> CNY</span></span>
+            <button class="btn-secondary" onclick="addToCart('Brew Timer', 180)" aria-label="加入购物车">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <span class="footer-brand">SanMu</span>
+  <span>精密手冲咖啡器具 · Est. 2026</span>
+</footer>
+
+<script>
+/* ── Cart state ── */
+let cartCount = 0;
+const cartCountEl = document.getElementById('cartCount');
+const toastEl     = document.getElementById('toast');
+let toastTimer    = null;
+
+function addToCart(name, price) {
+  cartCount++;
+  cartCountEl.textContent = cartCount;
+
+  // Bump animation
+  cartCountEl.classList.remove('bump');
+  void cartCountEl.offsetWidth; // force reflow
+  cartCountEl.classList.add('bump');
+
+  // Toast
+  const formattedPrice = new Intl.NumberFormat('zh-CN', {
+    style: 'currency', currency: 'CNY', minimumFractionDigits: 0
+  }).format(price);
+
+  toastEl.textContent = `已添加：${name} — ${formattedPrice}`;
+  toastEl.classList.add('show');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 2200);
+}
+
+// Cart button click — show cart summary or navigate
+document.getElementById('cartBtn').addEventListener('click', () => {
+  if (cartCount === 0) {
+    toastEl.textContent = '购物车是空的';
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    return;
+  }
+  toastEl.textContent = `购物车中有 ${cartCount} 件商品 · 点击结算`;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+});
+
+/* ── Sequential fade-in on load ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.product-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity 400ms ease ${i * 80}ms, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) ${i * 80}ms`;
+    observer.observe(card);
+  });
+
+  // Trigger initial visibility for cards already in viewport
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

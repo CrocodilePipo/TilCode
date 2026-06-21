@@ -1,0 +1,27 @@
+providers:
+  - name: "Claude"
+    protocol: "anthropic"
+    base_url: ""
+    api_key: "sk-ant-your-key"
+    model: "claude-sonnet-4-5"
+    thinking: true
+    # context_window 单位 token，可选；未配置时按 protocol 默认（anthropic 200000、openai 128000）。
+    context_window: 200000
+
+  # - name: "OpenAI"
+  #   protocol: "openai"
+  #   base_url: ""
+  #   api_key: "sk-your-key"
+  #   model: "gpt-5.1"
+  #   thinking: false
+  #   context_window: 128000
+
+# Project instructions are loaded once at startup, in this priority order:
+#   1. ./TILCODE.md
+#   2. ./.tilcode/TILCODE.md
+#   3. ~/.tilcode/TILCODE.md
+#
+# Runtime data:
+#   ./.tilcode/sessions/ stores conversation JSONL and large tool-result files.
+#   ./.tilcode/memory/ stores project-level memory notes.
+#   ~/.tilcode/memory/ stores user-level memory notes.
